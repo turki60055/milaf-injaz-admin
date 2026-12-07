@@ -3,246 +3,490 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ملف الإنجاز — أ. تركي بالحارث | الكادر الإداري للتعليم</title>
+  <title>ملف الإنجاز المهني للكادر الإداري بالتعليم — أ. تركي محمد بالحارث</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <header class="site-header no-print">
-    <div class="container header-inner">
-      <div class="brand-box">
-        <div class="brand-badge">إنجاز</div>
-        <div>
-          <h1 class="brand-title" id="displayHeaderTitle">ملف الإنجاز الإداري والمؤسسي</h1>
-          <p class="brand-subtitle" id="displayHeaderSubtitle">وزارة التعليم — الكادر الإداري للتعليم</p>
+  <!-- الشريط العلوي -->
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="topbar-right">
+        <div class="topbar-logo-mini" id="topMiniLogo">
+          <svg viewBox="0 0 64 64" width="32" height="32" fill="none">
+            <circle cx="32" cy="32" r="29" stroke="#164e3b" stroke-width="2.5" fill="#f0fdf4"/>
+            <path d="M20 40 L32 20 L44 40 Z" stroke="#164e3b" stroke-width="2.5" fill="none"/>
+            <circle cx="32" cy="34" r="4" fill="#b45309"/>
+          </svg>
+        </div>
+        <div class="topbar-titles">
+          <div class="topbar-title-row">
+            <h1 class="topbar-title" id="topHeaderTitle">ملف الإنجاز المهني للكادر الإداري بالتعليم</h1>
+            <span class="topbar-tag">الكادر الإداري بالتعليم</span>
+          </div>
+          <p class="topbar-sub" id="topSchoolSubtitle">المغيرة بن شعبة المتوسطة والثانوية</p>
         </div>
       </div>
 
-      <div class="header-actions">
-        <button type="button" class="btn btn-primary" id="btnAddEvidence">+ إضافة شاهد جديد</button>
-        <button type="button" class="btn btn-secondary" id="btnEditProfile">تعديل البيانات والترويسة</button>
-        <button type="button" class="btn btn-outline" id="btnExportWord">تصدير Word</button>
-        <button type="button" class="btn btn-outline" id="btnPrintPage">طباعة A4</button>
+      <div class="topbar-actions">
+        <button type="button" class="tbtn tbtn-green" id="btnPrintPdf">
+          <span>🖨️</span> طباعة PDF
+        </button>
+        <button type="button" class="tbtn tbtn-icon" id="btnImportJson" title="استيراد نسخة احتياطية JSON">⬆️</button>
+        <button type="button" class="tbtn tbtn-icon" id="btnExportJson" title="تصدير نسخة احتياطية JSON">⬇️</button>
+        <input type="file" id="importJsonInput" accept=".json" hidden />
+        <button type="button" class="tbtn tbtn-danger-outline" id="btnResetAll">
+          <span>🗑️</span> تفريغ
+        </button>
+        <button type="button" class="tbtn tbtn-amber-outline" id="btnLoadDemo">
+          <span>✨</span> نموذج إرشادي
+        </button>
+        <div class="view-switch">
+          <button type="button" class="vswitch-btn" id="btnBookletPreview">
+            <span>📖</span> استعراض الكتيب
+          </button>
+          <button type="button" class="vswitch-btn active" id="btnDashboardMode">
+            <span>🎛️</span> لوحة التحكم والتنسيق
+          </button>
+        </div>
+        <button type="button" class="tbtn tbtn-outline" id="btnExportWord">
+          <span>📄</span> تصدير وطباعة A4
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="container main-content" id="printableArea">
-    <!-- ترويسة الطباعة الرسمية -->
-    <section class="print-banner" id="printBanner">
-      <div class="print-banner-right">
-        <div class="print-org">المملكة العربية السعودية</div>
-        <div class="print-ministry">وزارة التعليم</div>
-        <div class="print-school" id="printSchoolName">إدارة التعليم بمنطقة نجران</div>
+  <!-- المحتوى الرئيسي -->
+  <div class="app-shell no-print" id="dashboardShell">
+    <!-- البانر الأخضر الداكن -->
+    <section class="hero-banner">
+      <div class="hero-right">
+        <div class="hero-emblem-box" id="heroLogoBox">
+          <svg viewBox="0 0 80 80" width="54" height="54" fill="none">
+            <circle cx="40" cy="40" r="35" stroke="#d97706" stroke-width="2" fill="#0d3b2e"/>
+            <circle cx="40" cy="40" r="28" stroke="#fde68a" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <path d="M40 18 L45 33 L60 33 L48 42 L52 57 L40 48 L28 57 L32 42 L20 33 L35 33 Z" stroke="#fde68a" stroke-width="1.8" fill="rgba(253,230,138,0.15)"/>
+          </svg>
+        </div>
+        <div class="hero-info">
+          <div class="hero-badges">
+            <span class="hero-badge-pill">لوحة التحكم</span>
+            <span class="hero-year" id="heroAcademicYear">1447 - 1448 هـ</span>
+          </div>
+          <h2 class="hero-name">ملف إنجاز: <span id="heroEmployeeName">أ. تركي محمد بالحارث</span></h2>
+          <p class="hero-meta"><span id="heroEmployeeRole">مساعد إداري</span> - <span id="heroSchoolName">المغيرة بن شعبة المتوسطة والثانوية</span></p>
+        </div>
       </div>
-      <div class="print-banner-center">
-        <div class="print-doc-title" id="printDocTitle">ملف الإنجاز والشواهد المهنية</div>
-        <div class="print-doc-sub" id="printDocSub">توثيق المبادرات والمهام الإدارية والتطوير المهني</div>
-      </div>
-      <div class="print-banner-left">
-        <div class="print-meta-row"><strong>الموظف:</strong> <span id="printEmployeeName">تركي بالحارث</span></div>
-        <div class="print-meta-row"><strong>المسمى:</strong> <span id="printEmployeeRole">الكادر الإداري للتعليم</span></div>
-        <div class="print-meta-row"><strong>العام:</strong> <span id="printAcademicYear">1447 - 1448 هـ</span></div>
+
+      <div class="hero-stats-box">
+        <div class="hstat">
+          <span class="hstat-label">شواهد</span>
+          <strong class="hstat-num" id="statEvidence">6</strong>
+        </div>
+        <div class="hstat">
+          <span class="hstat-label">ساعات</span>
+          <strong class="hstat-num" id="statHours">35</strong>
+        </div>
+        <div class="hstat">
+          <span class="hstat-label">مبادرات</span>
+          <strong class="hstat-num" id="statInitiatives">1</strong>
+        </div>
+        <div class="hstat">
+          <span class="hstat-label">شكر</span>
+          <strong class="hstat-num" id="statThanks">1</strong>
+        </div>
       </div>
     </section>
 
-    <!-- بطاقة الملف التعريفي -->
-    <section class="profile-card">
-      <div class="profile-main">
-        <div class="profile-avatar" id="profileInitials">ت.ب</div>
-        <div class="profile-details">
-          <div class="profile-top-row">
-            <h2 class="profile-name" id="displayEmployeeName">تركي بالحارث</h2>
-            <span class="role-pill" id="displayEmployeeRole">الكادر الإداري للتعليم</span>
-            <span class="year-pill" id="displayAcademicYear">1447 - 1448 هـ</span>
-          </div>
-          <p class="profile-bio" id="displayEmployeeBio">
-            توثيق متكامل للأعمال الإدارية، خطط الإخلاء والطوارئ، متابعة الصادر والوارد، الجداول والانتظار، السجلات والانضباط، والمبادرات التنظيمية الداعمة لجودة العمل المدرسي.
-          </p>
-          <div class="profile-meta-grid">
-            <div class="meta-item">
-              <span class="meta-label">الجهة / المدرسة:</span>
-              <span class="meta-value" id="displaySchoolName">إدارة التعليم بمنطقة نجران</span>
+    <!-- شريط التنبيه الإرشادي الأصفر -->
+    <section class="guide-strip">
+      <div class="guide-strip-text">
+        <div class="guide-strip-head">
+          <span class="guide-pill">الكادر الإداري بالتعليم</span>
+          <strong>برنامج مخصص 100% للوظائف الإدارية المدرسية والتعليمية</strong>
+        </div>
+        <p>
+          يغطي بدقة مهام المساعد الإداري، السكرتارية، شؤون الطلاب، أنظمة نور وفارس، الصادر والوارد، لجان المدرسة، والسجلات الرسمية. تفضل بتحميل <strong>النموذج الإرشادي المختصر</strong> لتعرف ماذا تكتب في كل حقل باختصار.
+        </p>
+      </div>
+      <button type="button" class="btn-amber-solid" id="btnLoadDemo2">
+        <span>⚡</span> تحميل نموذج إرشادي مختصر
+      </button>
+    </section>
+
+    <!-- شبكة المحتوى: القائمة الجانبية + لوحة الأقسام -->
+    <div class="workspace-grid">
+      <!-- القائمة الجانبية اليمنى -->
+      <aside class="sidebar-card">
+        <div class="sidebar-header">أقسام ملف الإنجاز</div>
+        <nav class="sidebar-nav" id="sidebarNav">
+          <button type="button" class="nav-item active" data-tab="header">
+            <span class="nav-icon">🏛️</span>
+            <span class="nav-text">الترويسة والشعار والختم</span>
+          </button>
+          <button type="button" class="nav-item" data-tab="profile">
+            <span class="nav-icon">👤</span>
+            <span class="nav-text">البيانات الشخصية والمهنية</span>
+          </button>
+          <button type="button" class="nav-item" data-tab="committees">
+            <span class="nav-icon">📋</span>
+            <span class="nav-text">التكليفات واللجان المدرسية</span>
+            <span class="nav-badge" id="badge-committees">2</span>
+          </button>
+          <button type="button" class="nav-item" data-tab="tasks">
+            <span class="nav-icon">⚙️</span>
+            <span class="nav-text">المهام والخطة التشغيلية</span>
+            <span class="nav-badge" id="badge-tasks">2</span>
+          </button>
+          <button type="button" class="nav-item" data-tab="records">
+            <span class="nav-icon">🗂️</span>
+            <span class="nav-text">السجلات ونماذج العمل</span>
+            <span class="nav-badge" id="badge-records">2</span>
+          </button>
+          <button type="button" class="nav-item" data-tab="training">
+            <span class="nav-icon">🎓</span>
+            <span class="nav-text">التطوير المهني والدورات</span>
+            <span class="nav-badge" id="badge-training">2</span>
+          </button>
+          <button type="button" class="nav-item" data-tab="initiatives">
+            <span class="nav-icon">💡</span>
+            <span class="nav-text">المبادرات والعمل التطوعي</span>
+            <span class="nav-badge" id="badge-initiatives">1</span>
+          </button>
+          <button type="button" class="nav-item" data-tab="thanks">
+            <span class="nav-icon">🏅</span>
+            <span class="nav-text">خطابات الشكر والتكريم</span>
+            <span class="nav-badge" id="badge-thanks">1</span>
+          </button>
+          <button type="button" class="nav-item" data-tab="evidence">
+            <span class="nav-icon">📎</span>
+            <span class="nav-text">إدارة الوثائق والشواهد</span>
+            <span class="nav-badge" id="badge-evidence">6</span>
+          </button>
+          <button type="button" class="nav-item" data-tab="selfeval">
+            <span class="nav-icon">✅</span>
+            <span class="nav-text">التقييم الذاتي والاعتماد</span>
+          </button>
+        </nav>
+      </aside>
+
+      <!-- منطقة العرض الرئيسية -->
+      <main class="panel-area">
+        <!-- القسم 1: الترويسة والشعار والختم -->
+        <section class="tab-panel active" id="tab-header">
+          <!-- بطاقة شعار المدرسة -->
+          <div class="card-box">
+            <div class="card-head">
+              <div class="card-head-icon green">🖼️</div>
+              <div>
+                <h3>شعار المدرسة / المنشأة التعليمية</h3>
+                <p>ارفع شعار مدرستك من الجوال أو الحاسب، وسيظهر فورًا في الغلاف والترويسة</p>
+              </div>
             </div>
-            <div class="meta-item">
-              <span class="meta-label">البريد / التواصل:</span>
-              <span class="meta-value" id="displayContactInfo">التواصل عبر المنصات الرسمية</span>
+
+            <div class="logo-uploader-grid">
+              <label class="dropzone-box" for="logoFileInput">
+                <div class="dropzone-circle">⬆️</div>
+                <strong>انقر لاختيار صورة الشعار من جوالك أو جهازك</strong>
+                <span>يدعم صيغ PNG الشفافة، JPG، و SVG لأعلى جودة طباعة</span>
+                <input type="file" id="logoFileInput" accept="image/*" hidden />
+              </label>
+
+              <div class="logo-preview-card">
+                <div class="preview-caption">المعاينة الحالية للشعار</div>
+                <div class="logo-frame" id="logoPreviewFrame">
+                  <svg viewBox="0 0 100 100" width="76" height="76" fill="none">
+                    <circle cx="50" cy="50" r="44" stroke="#164e3b" stroke-width="2.5" fill="#f8fafc"/>
+                    <circle cx="50" cy="50" r="37" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4 3"/>
+                    <path d="M50 22 L56 40 L75 40 L60 51 L65 69 L50 58 L35 69 L40 51 L25 40 L44 40 Z" stroke="#164e3b" stroke-width="2" fill="#ecfdf5"/>
+                  </svg>
+                </div>
+                <div class="preview-foot">شعار إضافي رسمي</div>
+                <button type="button" class="mini-link-btn" id="btnResetLogo" hidden>استعادة الشعار الافتراضي</button>
+              </div>
             </div>
-            <div class="meta-item">
-              <span class="meta-label">التخصص / المسار:</span>
-              <span class="meta-value" id="displayTrackInfo">الإدارة المدرسية والتوثيق المؤسسي</span>
+            <div class="check-note">✅ يتم حفظ الشعار وتطبيقه على الغلاف وكافة صفحات الطباعة.</div>
+          </div>
+
+          <!-- بطاقة تعديل بيانات الترويسة -->
+          <div class="card-box">
+            <div class="card-head">
+              <div class="card-head-icon amber">🏛️</div>
+              <div>
+                <h3>تعديل بيانات الترويسة المدرسية والطباعة</h3>
+                <p>لديك صلاحيات كاملة لتعديل اسم المدرسة واسم المدير والإدارة</p>
+              </div>
+            </div>
+
+            <div class="form-grid-3">
+              <div class="fgroup">
+                <label for="inpCountry">السطر الأول (الدولة)</label>
+                <input type="text" id="inpCountry" value="المملكة العربية السعودية" />
+              </div>
+              <div class="fgroup">
+                <label for="inpMinistry">السطر الثاني (الوزارة)</label>
+                <input type="text" id="inpMinistry" value="وزارة التعليم" />
+              </div>
+              <div class="fgroup">
+                <label for="inpPortfolioTitle">عنوان ملف الإنجاز</label>
+                <input type="text" id="inpPortfolioTitle" value="ملف الإنجاز المهني للكادر الإداري بالتعليم" />
+              </div>
+            </div>
+
+            <div class="form-grid-2-1">
+              <div class="fgroup">
+                <label for="inpSchoolName">اسم المدرسة *</label>
+                <input type="text" id="inpSchoolName" value="المغيرة بن شعبة المتوسطة والثانوية" />
+              </div>
+              <div class="fgroup">
+                <label for="inpPrincipalTitle">صفة / مسمى القيادة المشرفة</label>
+                <input type="text" id="inpPrincipalTitle" value="مدير المدرسة" />
+              </div>
+            </div>
+
+            <div class="form-grid-3">
+              <div class="fgroup">
+                <label for="inpPrincipalName">اسم مدير / مديرة المدرسة *</label>
+                <input type="text" id="inpPrincipalName" value="أ. جمال عبدالله عسيري" />
+              </div>
+              <div class="fgroup">
+                <label for="inpEduDirectorate">الإدارة العامة للتعليم</label>
+                <input type="text" id="inpEduDirectorate" value="الإدارة العامة للتعليم بمنطقة نجران" />
+              </div>
+              <div class="fgroup">
+                <label for="inpEduOffice">مكتب التعليم</label>
+                <input type="text" id="inpEduOffice" value="تعليم نجران" />
+              </div>
+            </div>
+
+            <div class="form-grid-3">
+              <div class="fgroup">
+                <label for="inpAcademicYear">العام الدراسي</label>
+                <input type="text" id="inpAcademicYear" value="1447 - 1448 هـ" />
+              </div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- مؤشرات الإحصاء -->
-    <section class="stats-grid" aria-label="إحصائيات الشواهد">
-      <div class="stat-card">
-        <div class="stat-value" id="statTotalCount">0</div>
-        <div class="stat-label">إجمالي الشواهد الموثقة</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-value" id="statCategoriesCount">0</div>
-        <div class="stat-label">المحاور الفعالة</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-value" id="statWithImageCount">0</div>
-        <div class="stat-label">شواهد مدعومة بصور</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-value" id="statCompletionRate">100%</div>
-        <div class="stat-label">جاهزية العرض والطباعة</div>
-      </div>
-    </section>
+          <!-- بطاقة الختم الرسمي المفرغ من الداخل -->
+          <div class="card-box">
+            <div class="card-head">
+              <div class="card-head-icon teal">💮</div>
+              <div>
+                <h3>الختم الرسمي المفرغ من الداخل</h3>
+                <p>ختم مفرغ شفاف يطابق أختام التميز المدرسية على الورق</p>
+              </div>
+            </div>
 
-    <!-- شريط التصفية والبحث -->
-    <section class="filter-bar no-print">
-      <div class="search-box">
-        <input type="search" id="searchInput" placeholder="ابحث بعنوان الشاهد أو الوصف أو الجهة أو التاريخ..." aria-label="بحث في الشواهد" />
-      </div>
-      <div class="filter-controls">
-        <select id="categoryFilter" aria-label="تصفية حسب المحور">
-          <option value="all">جميع المحاور</option>
-        </select>
-        <button type="button" class="btn btn-ghost" id="btnResetDemo" title="استعادة الشواهد الافتراضية">استعادة الافتراضي</button>
-      </div>
-    </section>
+            <div class="stamp-workspace">
+              <div class="stamp-controls">
+                <div class="form-grid-3">
+                  <div class="fgroup">
+                    <label for="inpStampText">نص الختم</label>
+                    <input type="text" id="inpStampText" value="معتمد رسمياً" />
+                  </div>
+                  <div class="fgroup">
+                    <label for="inpStampSub">السطر الفرعي</label>
+                    <input type="text" id="inpStampSub" value="الإدارة المدرسية" />
+                  </div>
+                  <div class="fgroup">
+                    <label for="inpStampYear">تاريخ الختم</label>
+                    <input type="text" id="inpStampYear" value="1448 هـ" />
+                  </div>
+                </div>
 
-    <!-- قائمة الشواهد -->
-    <section class="evidence-section">
-      <div class="section-heading-row">
-        <h3 class="section-title">الشواهد والإنجازات الموثقة</h3>
-        <span class="section-count" id="visibleCountBadge">0 شاهد</span>
-      </div>
-      <div class="evidence-grid" id="evidenceGrid"></div>
-    </section>
-  </main>
+                <div class="fgroup">
+                  <label>لون حبر الختم:</label>
+                  <div class="ink-pills">
+                    <button type="button" class="ink-btn" data-ink="#15803d">
+                      <span class="dot" style="background:#15803d"></span> أخضر زمردي
+                    </button>
+                    <button type="button" class="ink-btn active" data-ink="#1e3a8a">
+                      <span class="dot" style="background:#1e3a8a"></span> أزرق وزاري
+                    </button>
+                    <button type="button" class="ink-btn" data-ink="#b91c1c">
+                      <span class="dot" style="background:#b91c1c"></span> أحمر أختام
+                    </button>
+                  </div>
+                </div>
 
-  <!-- نافذة إضافة / تعديل شاهد -->
-  <div class="modal-backdrop" id="evidenceModal" hidden>
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="evidenceModalTitle">
-      <div class="modal-header">
-        <h3 id="evidenceModalTitle">إضافة شاهد جديد</h3>
-        <button type="button" class="modal-close" data-close-modal="evidenceModal" aria-label="إغلاق">×</button>
-      </div>
-      <form id="evidenceForm" class="modal-form">
-        <input type="hidden" id="evidenceId" />
-        <div class="form-group">
-          <label for="evTitle">عنوان الشاهد / الإنجاز *</label>
-          <input type="text" id="evTitle" required placeholder="مثال: تنظيم خطة الإخلاء والجاهزية المدرسية" />
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="evCategory">المحور / التصنيف *</label>
-            <select id="evCategory" required>
-              <option value="الأعمال الإدارية والتنظيمية">الأعمال الإدارية والتنظيمية</option>
-              <option value="الصادر والوارد والأرشفة">الصادر والوارد والأرشفة</option>
-              <option value="الأمن والسلامة والجاهزية">الأمن والسلامة والجاهزية</option>
-              <option value="الانضباط والمتابعة والحضور">الانضباط والمتابعة والحضور</option>
-              <option value="المبادرات والتطوير المهني">المبادرات والتطوير المهني</option>
-              <option value="التقنية والمنصات الرقمية">التقنية والمنصات الرقمية</option>
-            </select>
+                <div class="stamp-upload-row">
+                  <span>رفع صورة ختم مدرستك الفعلي (PNG شفاف):</span>
+                  <label class="tbtn tbtn-outline" for="stampFileInput">رفع صورة ختم</label>
+                  <input type="file" id="stampFileInput" accept="image/*" hidden />
+                  <button type="button" class="mini-link-btn" id="btnResetStamp" hidden>إلغاء الصورة المرفوعة</button>
+                </div>
+              </div>
+
+              <div class="stamp-preview-box">
+                <div class="preview-caption">معاينة الختم المفرغ (شفاف)</div>
+                <div id="stampCanvasRender" class="stamp-canvas"></div>
+                <div class="preview-foot">خلفية مفرغة وشفافة في الطباعة</div>
+              </div>
+            </div>
           </div>
-          <div class="form-group">
-            <label for="evDate">التاريخ (هجري / ميلادي)</label>
-            <input type="text" id="evDate" placeholder="مثال: 1448/04/12 هـ" />
+        </section>
+
+        <!-- القسم 2: البيانات الشخصية والمهنية -->
+        <section class="tab-panel" id="tab-profile">
+          <div class="card-box">
+            <div class="card-head">
+              <div class="card-head-icon green">👤</div>
+              <div>
+                <h3>البيانات الشخصية والمهنية للموظف</h3>
+                <p>تظهر هذه البيانات في غلاف الملف وبطاقة التعريف وصفحة الاعتماد</p>
+              </div>
+            </div>
+
+            <div class="form-grid-3">
+              <div class="fgroup">
+                <label for="inpEmpName">الاسم الكامل للموظف *</label>
+                <input type="text" id="inpEmpName" value="أ. تركي محمد بالحارث" />
+              </div>
+              <div class="fgroup">
+                <label for="inpEmpRole">المسمى الوظيفي *</label>
+                <input type="text" id="inpEmpRole" value="مساعد إداري" />
+              </div>
+              <div class="fgroup">
+                <label for="inpEmpRank">المرتبة / الدرجة</label>
+                <input type="text" id="inpEmpRank" value="الكادر الإداري بالتعليم" />
+              </div>
+            </div>
+
+            <div class="form-grid-3">
+              <div class="fgroup">
+                <label for="inpEmpId">الرقم الوظيفي / السجل (اختياري)</label>
+                <input type="text" id="inpEmpId" value="— — —" />
+              </div>
+              <div class="fgroup">
+                <label for="inpEmpQualification">المؤهل العلمي</label>
+                <input type="text" id="inpEmpQualification" value="بكالوريوس" />
+              </div>
+              <div class="fgroup">
+                <label for="inpEmpPhone">وسيلة التواصل / البريد</label>
+                <input type="text" id="inpEmpPhone" value="منصة مسار / نظام فارس" />
+              </div>
+            </div>
+
+            <div class="fgroup">
+              <label for="inpEmpVision">الرؤية والرسالة المهنية</label>
+              <textarea id="inpEmpVision" rows="3">الارتقاء بجودة العمل الإداري المدرسي وتنظيم السجلات والمعاملات إلكترونيًا وورقيًا بدقة وموثوقية عالية بما يدعم استقرار البيئة التعليمية وتحقيق مستهدفات وزارة التعليم.</textarea>
+            </div>
           </div>
-        </div>
-        <div class="form-group">
-          <label for="evSummary">وصف الشاهد والأثر المتحقق *</label>
-          <textarea id="evSummary" rows="4" required placeholder="اكتب وصفًا مختصرًا وواضحًا للإجراء المنفذ وأثره في العمل..."></textarea>
-        </div>
-        <div class="form-group">
-          <label for="evImageInput">إرفاق صورة الشاهد (اختياري)</label>
-          <input type="file" id="evImageInput" accept="image/*" />
-          <div class="image-preview-box" id="evImagePreviewBox" hidden>
-            <img id="evImagePreview" alt="معاينة الشاهد" />
-            <button type="button" class="btn btn-danger-sm" id="btnRemoveEvImage">إزالة الصورة</button>
+        </section>
+
+        <!-- الأقسام الديناميكية (التكليفات، المهام، السجلات، الدورات، المبادرات، الشكر، الشواهد) -->
+        <section class="tab-panel" id="tab-dynamic">
+          <div class="card-box">
+            <div class="dynamic-header">
+              <div class="card-head" style="margin-bottom:0">
+                <div class="card-head-icon green" id="dynIcon">📋</div>
+                <div>
+                  <h3 id="dynTitle">التكليفات واللجان المدرسية</h3>
+                  <p id="dynSubtitle">أضف وعدّل السجلات الخاصة بهذا القسم لتظهر مباشرة في الكتيب والطباعة</p>
+                </div>
+              </div>
+              <button type="button" class="tbtn tbtn-green" id="btnAddSectionItem">+ إضافة عنصر جديد</button>
+            </div>
+
+            <div id="dynamicItemsList" class="items-stack"></div>
           </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-close-modal="evidenceModal">إلغاء</button>
-          <button type="submit" class="btn btn-primary">حفظ الشاهد</button>
-        </div>
-      </form>
+        </section>
+
+        <!-- القسم 10: التقييم الذاتي والاعتماد -->
+        <section class="tab-panel" id="tab-selfeval">
+          <div class="card-box">
+            <div class="card-head">
+              <div class="card-head-icon green">✅</div>
+              <div>
+                <h3>التقييم الذاتي والاعتماد النهائي لملف الإنجاز</h3>
+                <p>مراجعة جاهزية الملف وتوقيع الموظف واعتماد مدير المدرسة مع الختم الرسمي</p>
+              </div>
+            </div>
+
+            <div class="eval-summary-grid" id="evalSummaryGrid"></div>
+
+            <div class="fgroup" style="margin-top:16px">
+              <label for="inpSelfReflection">ملخص الإنجاز والتطوير الذاتي للموظف</label>
+              <textarea id="inpSelfReflection" rows="3">تم توثيق كافة المهام الإدارية والتكليفات واللجان والسجلات الرسمية والشواهد المدعومة بالصور وفق معايير الأداء الوظيفي للكادر الإداري بالتعليم للعام الدراسي 1447 - 1448 هـ.</textarea>
+            </div>
+
+            <div class="approval-preview">
+              <div class="approval-col">
+                <strong>إعداد وتوثيق الموظف الإداري</strong>
+                <div id="evalEmpName">أ. تركي محمد بالحارث</div>
+                <div class="muted" id="evalEmpRole">مساعد إداري</div>
+              </div>
+              <div class="approval-col center" id="evalStampHolder"></div>
+              <div class="approval-col">
+                <strong id="evalPrincipalTitle">مدير المدرسة</strong>
+                <div id="evalPrincipalName">أ. جمال عبدالله عسيري</div>
+                <div class="muted" id="evalSchoolName">المغيرة بن شعبة المتوسطة والثانوية</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
     </div>
   </div>
 
-  <!-- نافذة تعديل البيانات الشخصية والترويسة -->
-  <div class="modal-backdrop" id="profileModal" hidden>
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
-      <div class="modal-header">
-        <h3 id="profileModalTitle">تعديل البيانات الشخصية والترويسة</h3>
-        <button type="button" class="modal-close" data-close-modal="profileModal" aria-label="إغلاق">×</button>
+  <!-- وضع استعراض الكتيب والطباعة -->
+  <div class="booklet-wrapper" id="bookletWrapper" hidden>
+    <div class="booklet-toolbar no-print">
+      <span>معاينة الكتيب الكامل الجاهز للطباعة (A4)</span>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="tbtn tbtn-green" onclick="window.print()">🖨️ طباعة الكتيب / حفظ PDF</button>
+        <button type="button" class="tbtn tbtn-outline" id="btnBackToDashboard">↩️ العودة للوحة التحكم</button>
       </div>
-      <form id="profileForm" class="modal-form">
-        <div class="form-row">
-          <div class="form-group">
-            <label for="profName">الاسم الكامل</label>
-            <input type="text" id="profName" required />
-          </div>
-          <div class="form-group">
-            <label for="profRole">المسمى الوظيفي</label>
-            <input type="text" id="profRole" required />
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="profSchool">الجهة / المدرسة / الإدارة</label>
-            <input type="text" id="profSchool" required />
-          </div>
-          <div class="form-group">
-            <label for="profYear">العام الدراسي / الفترة</label>
-            <input type="text" id="profYear" required />
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="profHeaderTitle">عنوان الترويسة الرئيسي</label>
-            <input type="text" id="profHeaderTitle" required />
-          </div>
-          <div class="form-group">
-            <label for="profHeaderSub">العنوان الفرعي للترويسة</label>
-            <input type="text" id="profHeaderSub" required />
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="profTrack">المسار / التخصص</label>
-            <input type="text" id="profTrack" />
-          </div>
-          <div class="form-group">
-            <label for="profContact">بيانات التواصل</label>
-            <input type="text" id="profContact" />
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="profBio">نبذة مهنية موجزة</label>
-          <textarea id="profBio" rows="3"></textarea>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-close-modal="profileModal">إلغاء</button>
-          <button type="submit" class="btn btn-primary">حفظ التعديلات</button>
-        </div>
-      </form>
     </div>
+    <div id="bookletPages" class="booklet-pages"></div>
   </div>
 
-  <!-- نافذة عرض الشاهد بحجم مكبر -->
-  <div class="modal-backdrop" id="viewModal" hidden>
-    <div class="modal-card modal-wide" role="dialog" aria-modal="true" aria-labelledby="viewModalTitle">
-      <div class="modal-header">
-        <h3 id="viewModalTitle">تفاصيل الشاهد</h3>
-        <button type="button" class="modal-close" data-close-modal="viewModal" aria-label="إغلاق">×</button>
+  <!-- نافذة إضافة / تعديل عنصر -->
+  <div class="modal-overlay" id="itemModal" hidden>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 id="itemModalHeading">إضافة عنصر جديد</h3>
+        <button type="button" class="close-x" id="btnCloseItemModal">×</button>
       </div>
-      <div class="view-body" id="viewModalBody"></div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-close-modal="viewModal">إغلاق</button>
-      </div>
+      <form id="itemModalForm" class="modal-body">
+        <input type="hidden" id="editItemId" />
+        <div class="fgroup">
+          <label for="mItemTitle">العنوان / اسم التكليف أو الشاهد *</label>
+          <input type="text" id="mItemTitle" required placeholder="مثال: تنظيم سجل الصادر والوارد المدرسي" />
+        </div>
+        <div class="form-grid-2">
+          <div class="fgroup">
+            <label for="mItemMeta">الجهة / التصنيف / رقم القرار</label>
+            <input type="text" id="mItemMeta" placeholder="مثال: الإدارة المدرسية / نظام فارس" />
+          </div>
+          <div class="fgroup">
+            <label for="mItemDate">التاريخ / المدة</label>
+            <input type="text" id="mItemDate" placeholder="مثال: 1448/03/15 هـ" />
+          </div>
+        </div>
+        <div class="fgroup" id="hoursFieldWrap" hidden>
+          <label for="mItemHours">عدد الساعات التدريبية</label>
+          <input type="number" id="mItemHours" min="0" value="5" />
+        </div>
+        <div class="fgroup">
+          <label for="mItemDesc">الوصف المختصر والأثر المتحقق *</label>
+          <textarea id="mItemDesc" rows="3" required placeholder="اكتب وصفًا موجزًا للإنجاز وأثره في العمل المدرسي..."></textarea>
+        </div>
+        <div class="fgroup">
+          <label for="mItemImage">إرفاق صورة شاهد / وثيقة (اختياري)</label>
+          <input type="file" id="mItemImage" accept="image/*" />
+          <div id="mItemImgPreviewBox" class="m-img-preview" hidden>
+            <img id="mItemImgPreview" alt="معاينة الشاهد" />
+            <button type="button" class="mini-link-btn danger" id="btnClearItemImg">حذف الصورة</button>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="tbtn tbtn-outline" id="btnCancelItemModal">إلغاء</button>
+          <button type="submit" class="tbtn tbtn-green">حفظ البيانات</button>
+        </div>
+      </form>
     </div>
   </div>
 

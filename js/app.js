@@ -1,346 +1,453 @@
-const STORAGE_KEYS = {
-  PROFILE: "milaf_injaz_profile_v1",
-  EVIDENCE: "milaf_injaz_evidence_v1"
+const STORAGE_KEY = "milaf_injaz_admin_turki_v2";
+
+const SECTION_META = {
+  committees: { title: "التكليفات واللجان المدرسية", icon: "📋", subtitle: "اللجان والتكليفات الرسمية المعتمدة داخل المدرسة" },
+  tasks: { title: "المهام والخطة التشغيلية", icon: "⚙️", subtitle: "المهام الإدارية اليومية والدورية وفق الخطة التشغيلية" },
+  records: { title: "السجلات ونماذج العمل", icon: "🗂️", subtitle: "السجلات الإلكترونية والورقية المنظمة للعمل الإداري" },
+  training: { title: "التطوير المهني والدورات", icon: "🎓", subtitle: "البرامج التدريبية وورش العمل المعتمدة في نظام فارس" },
+  initiatives: { title: "المبادرات والعمل التطوعي", icon: "💡", subtitle: "المبادرات التطويرية والأعمال التطوعية الداعمة للبيئة المدرسية" },
+  thanks: { title: "خطابات الشكر والتكريم", icon: "🏅", subtitle: "شهادات الشكر والتقدير من القيادة المدرسية وإدارة التعليم" },
+  evidence: { title: "إدارة الوثائق والشواهد", icon: "📎", subtitle: "الشواهد المصورة والوثائق الداعمة للأداء الوظيفي" }
 };
 
-const DEFAULT_PROFILE = {
-  name: "تركي بالحارث",
-  role: "الكادر الإداري للتعليم",
-  school: "إدارة التعليم بمنطقة نجران",
-  academicYear: "1447 - 1448 هـ",
-  headerTitle: "ملف الإنجاز الإداري والمؤسسي",
-  headerSubtitle: "وزارة التعليم — الكادر الإداري للتعليم",
-  track: "الإدارة المدرسية والتوثيق المؤسسي",
-  contact: "التواصل عبر المنصات الرسمية",
-  bio: "توثيق متكامل للأعمال الإدارية، خطط الإخلاء والطوارئ، متابعة الصادر والوارد، الجداول والانتظار، السجلات والانضباط، والمبادرات التنظيمية الداعمة لجودة العمل المدرسي."
-};
-
-const DEFAULT_EVIDENCE = [
-  {
-    id: "ev-1",
-    title: "تنظيم خطة الإخلاء والجاهزية المدرسية",
-    category: "الأمن والسلامة والجاهزية",
-    date: "1448/02/15 هـ",
-    summary: "إعداد وتنفيذ خطة الإخلاء وتوزيع المهام وتوثيق نقاط التجمع لضمان سرعة الاستجابة وسلامة منسوبي المدرسة.",
-    image: ""
-  },
-  {
-    id: "ev-2",
-    title: "أرشفة ومتابعة الصادر والوارد المدرسي",
-    category: "الصادر والوارد والأرشفة",
-    date: "1448/03/04 هـ",
-    summary: "تنظيم سجل المعاملات الواردة والصادرة وتصنيفها وحفظها إلكترونيًا وورقيًا لتسهيل المتابعة والرجوع إليها.",
-    image: ""
-  },
-  {
-    id: "ev-3",
-    title: "إعداد الجداول المدرسية وحصص الانتظار",
-    category: "الأعمال الإدارية والتنظيمية",
-    date: "1448/03/18 هـ",
-    summary: "تنسيق الجداول الدراسية وتغطية حصص الانتظار بانسيابية وعدالة بما يحافظ على استقرار اليوم الدراسي.",
-    image: ""
-  },
-  {
-    id: "ev-4",
-    title: "متابعة الانضباط والحضور للطلاب والمنسوبين",
-    category: "الانضباط والمتابعة والحضور",
-    date: "1448/04/02 هـ",
-    summary: "إعداد تقارير الغياب والتأخر اليومية والشهرية ورفع المؤشرات الداعمة للانضباط المدرسي.",
-    image: ""
-  }
-];
-
-let state = {
-  profile: loadProfile(),
-  evidence: loadEvidence(),
-  searchQuery: "",
-  selectedCategory: "all",
-  tempImageData: ""
-};
-
-function loadProfile() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEYS.PROFILE);
-    return saved ? { ...DEFAULT_PROFILE, ...JSON.parse(saved) } : { ...DEFAULT_PROFILE };
-  } catch {
-    return { ...DEFAULT_PROFILE };
-  }
-}
-
-function loadEvidence() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEYS.EVIDENCE);
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      if (Array.isArray(parsed)) return parsed;
+function getInitialData() {
+  return {
+    header: {
+      country: "المملكة العربية السعودية",
+      ministry: "وزارة التعليم",
+      portfolioTitle: "ملف الإنجاز المهني للكادر الإداري بالتعليم",
+      schoolName: "المغيرة بن شعبة المتوسطة والثانوية",
+      principalTitle: "مدير المدرسة",
+      principalName: "أ. جمال عبدالله عسيري",
+      eduDirectorate: "الإدارة العامة للتعليم بمنطقة نجران",
+      eduOffice: "تعليم نجران",
+      academicYear: "1447 - 1448 هـ",
+      logoData: ""
+    },
+    stamp: {
+      text: "معتمد رسمياً",
+      sub: "الإدارة المدرسية",
+      year: "1448 هـ",
+      color: "#1e3a8a",
+      customImage: ""
+    },
+    profile: {
+      empName: "أ. تركي محمد بالحارث",
+      empRole: "مساعد إداري",
+      empRank: "الكادر الإداري بالتعليم",
+      empId: "— — —",
+      empQualification: "بكالوريوس",
+      empPhone: "منصة مسار / نظام فارس",
+      empVision: "الارتقاء بجودة العمل الإداري المدرسي وتنظيم السجلات والمعاملات إلكترونيًا وورقيًا بدقة وموثوقية عالية بما يدعم استقرار البيئة التعليمية وتحقيق مستهدفات وزارة التعليم.",
+      selfReflection: "تم توثيق كافة المهام الإدارية والتكليفات واللجان والسجلات الرسمية والشواهد المدعومة بالصور وفق معايير الأداء الوظيفي للكادر الإداري بالتعليم للعام الدراسي 1447 - 1448 هـ."
+    },
+    sections: {
+      committees: [
+        { id: "c1", title: "عضو لجنة الأمن والسلامة والطوارئ المدرسية", meta: "قرار تكليف إداري", date: "1447/02/10 هـ", desc: "متابعة جاهزية مخارج الطوارئ وتنفيذ خطط الإخلاء الدورية وتوثيق محاضر السلامة.", image: "" },
+        { id: "c2", title: "عضو لجنة الانضباط المدرسي ومتابعة الحضور", meta: "الإدارة المدرسية", date: "1447/02/15 هـ", desc: "رصد حالات الغياب والتأخر اليومي عبر نظام نور والتواصل الفوري مع أولياء الأمور.", image: "" }
+      ],
+      tasks: [
+        { id: "t1", title: "إدارة وتنظيم الصادر والوارد والمعاملات الإدارية", meta: "السكرتارية والأرشفة", date: "طوال العام الدراسي", desc: "قيد المعاملات الواردة والصادرة وتصنيفها وحفظها إلكترونيًا وورقيًا لسرعة الاسترجاع.", image: "" },
+        { id: "t2", title: "تنظيم الجداول المدرسية وحصص الانتظار اليومية", meta: "الشؤون الإدارية", date: "طوال العام الدراسي", desc: "إعداد جداول الانتظار وتوزيعها بعدالة لضمان استقرار اليوم الدراسي وعدم تأثر الحصص.", image: "" }
+      ],
+      records: [
+        { id: "r1", title: "سجل الصادر والوارد الإلكتروني والورقي", meta: "نموذج عمل معتمد", date: "1447 - 1448 هـ", desc: "سجل منظم برقم القيد والتاريخ والجهة والموضوع والمرفقات وحالة الإنجاز.", image: "" },
+        { id: "r2", title: "سجل متابعة حضور وانصراف المنسوبين والطلاب", meta: "نظام نور / حضوري", date: "1447 - 1448 هـ", desc: "توثيق الإحصاءات اليومية والشهرية للانضباط المدرسي ورفعها لإدارة المدرسة.", image: "" }
+      ],
+      training: [
+        { id: "tr1", title: "مهارات السكرتارية الحديثة وإدارة المكاتب الرقمية", meta: "معهد الإدارة / نظام فارس", date: "1447/05/12 هـ", hours: 20, desc: "تطبيق أساليب الأرشفة الرقمية وصياغة المراسلات الإدارية الرسمية بكفاءة.", image: "" },
+        { id: "tr2", title: "إدارة المخاطر وخطط الإخلاء في المنشآت التعليمية", meta: "إدارة الأمن والسلامة", date: "1447/08/04 هـ", hours: 15, desc: "التدريب العملي على إجراءات السلامة المدرسية وإدارة نقاط التجمع.", image: "" }
+      ],
+      initiatives: [
+        { id: "in1", title: "مبادرة الأرشفة الرقمية السريعة للمعاملات المدرسية", meta: "مبادرة تطويرية", date: "1447/04/20 هـ", desc: "تحويل السجلات الورقية المتكررة إلى نماذج رقمية قابلة للبحث والطباعة الفورية لتقليل الهدر الورقي.", image: "" }
+      ],
+      thanks: [
+        { id: "th1", title: "خطاب شكر وتقدير من مدير المدرسة", meta: "المغيرة بن شعبة المتوسطة والثانوية", date: "1447/09/18 هـ", desc: "تقديرًا للجهود المتميزة والانضباط العالي في تنظيم السجلات الإدارية ومتابعة أعمال المدرسة.", image: "" }
+      ],
+      evidence: [
+        { id: "ev1", title: "شاهد تنفيذ خطة الإخلاء الفرضية بالمدرسة", meta: "الأمن والسلامة", date: "1447/03/11 هـ", desc: "توثيق زمن الاستجابة وتوزيع الأدوار على منسوبي المدرسة.", image: "" },
+        { id: "ev2", title: "شاهد تنظيم ملفات وسجلات الصادر والوارد", meta: "الأرشفة الإدارية", date: "1447/04/05 هـ", desc: "فهرسة الملفات الإدارية وترقيمها وفق الدليل التنظيمي.", image: "" },
+        { id: "ev3", title: "شاهد متابعة تقارير الغياب والانضباط في نظام نور", meta: "شؤون الطلاب", date: "1447/05/22 هـ", desc: "إصدار الإشعارات اليومية ومتابعة نسب الحضور.", image: "" },
+        { id: "ev4", title: "شاهد إعداد جدول حصص الانتظار اليومي", meta: "التنظيم المدرسي", date: "1447/06/14 هـ", desc: "تغطية الحصص الشاغرة وتوثيق التوقيعات اليومية.", image: "" },
+        { id: "ev5", title: "شاهد تجهيز ملفات اللجان المدرسية", meta: "اللجان المدرسية", date: "1447/07/09 هـ", desc: "حصر قرارات اللجان ومحاضر الاجتماعات الدورية.", image: "" },
+        { id: "ev6", title: "شاهد تحديث بيانات المنسوبين والرفع في نظام فارس", meta: "الموارد البشرية", date: "1448/01/19 هـ", desc: "تدقيق البيانات الإدارية ومتابعة الطلبات إلكترونيًا.", image: "" }
+      ]
     }
-    return structuredClone(DEFAULT_EVIDENCE);
+  };
+}
+
+let appData = loadData();
+let activeTab = "header";
+let modalTempImage = "";
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return getInitialData();
+    const parsed = JSON.parse(raw);
+    const base = getInitialData();
+    return {
+      header: { ...base.header, ...(parsed.header || {}) },
+      stamp: { ...base.stamp, ...(parsed.stamp || {}) },
+      profile: { ...base.profile, ...(parsed.profile || {}) },
+      sections: { ...base.sections, ...(parsed.sections || {}) }
+    };
   } catch {
-    return structuredClone(DEFAULT_EVIDENCE);
+    return getInitialData();
   }
 }
 
-function saveProfile() {
-  localStorage.setItem(STORAGE_KEYS.PROFILE, JSON.stringify(state.profile));
+function saveData() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+  syncAllUI();
 }
 
-function saveEvidence() {
-  localStorage.setItem(STORAGE_KEYS.EVIDENCE, JSON.stringify(state.evidence));
-}
-
-function getInitials(name) {
-  const parts = (name || "").trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return "إ.ج";
-  if (parts.length === 1) return parts[0].slice(0, 2);
-  return `${parts[0][0]}.${parts[parts.length - 1][0]}`;
-}
-
-function escapeHtml(str) {
+function esc(str) {
   return String(str || "")
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#039;");
+    .replaceAll('"', "&quot;");
 }
 
-function renderProfile() {
-  const p = state.profile;
-  document.title = `ملف الإنجاز — ${p.name} | ${p.role}`;
-  document.getElementById("displayHeaderTitle").textContent = p.headerTitle;
-  document.getElementById("displayHeaderSubtitle").textContent = p.headerSubtitle;
-  document.getElementById("profileInitials").textContent = getInitials(p.name);
-  document.getElementById("displayEmployeeName").textContent = p.name;
-  document.getElementById("displayEmployeeRole").textContent = p.role;
-  document.getElementById("displayAcademicYear").textContent = p.academicYear;
-  document.getElementById("displayEmployeeBio").textContent = p.bio;
-  document.getElementById("displaySchoolName").textContent = p.school;
-  document.getElementById("displayContactInfo").textContent = p.contact;
-  document.getElementById("displayTrackInfo").textContent = p.track;
-
-  document.getElementById("printSchoolName").textContent = p.school;
-  document.getElementById("printDocTitle").textContent = p.headerTitle;
-  document.getElementById("printDocSub").textContent = p.headerSubtitle;
-  document.getElementById("printEmployeeName").textContent = p.name;
-  document.getElementById("printEmployeeRole").textContent = p.role;
-  document.getElementById("printAcademicYear").textContent = p.academicYear;
+function buildStampSvg(stamp) {
+  if (stamp.customImage) {
+    return `<img src="${stamp.customImage}" alt="الختم الرسمي" />`;
+  }
+  const c = stamp.color || "#1e3a8a";
+  return `
+    <svg viewBox="0 0 150 150" width="122" height="122" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="75" cy="75" r="68" fill="none" stroke="${c}" stroke-width="3"/>
+      <circle cx="75" cy="75" r="61" fill="none" stroke="${c}" stroke-width="1.2" stroke-dasharray="4 2"/>
+      <circle cx="75" cy="75" r="42" fill="none" stroke="${c}" stroke-width="1.5"/>
+      <text x="75" y="25" text-anchor="middle" fill="${c}" font-family="Cairo, sans-serif" font-size="9.5" font-weight="800">${esc(appData.header.ministry)}</text>
+      <text x="75" y="135" text-anchor="middle" fill="${c}" font-family="Cairo, sans-serif" font-size="8.5" font-weight="700">${esc(stamp.sub)}</text>
+      <text x="75" y="72" text-anchor="middle" fill="${c}" font-family="Cairo, sans-serif" font-size="13" font-weight="900">${esc(stamp.text)}</text>
+      <text x="75" y="90" text-anchor="middle" fill="${c}" font-family="Cairo, sans-serif" font-size="10.5" font-weight="800">${esc(stamp.year)}</text>
+    </svg>
+  `;
 }
 
-function renderCategoryFilter() {
-  const select = document.getElementById("categoryFilter");
-  const categories = [...new Set(state.evidence.map((item) => item.category).filter(Boolean))];
-  const current = state.selectedCategory;
+function syncAllUI() {
+  const h = appData.header;
+  const p = appData.profile;
+  const s = appData.sections;
 
-  select.innerHTML = '<option value="all">جميع المحاور</option>';
-  categories.forEach((cat) => {
-    const opt = document.createElement("option");
-    opt.value = cat;
-    opt.textContent = cat;
-    select.appendChild(opt);
+  document.getElementById("topHeaderTitle").textContent = h.portfolioTitle;
+  document.getElementById("topSchoolSubtitle").textContent = h.schoolName;
+  document.getElementById("heroAcademicYear").textContent = h.academicYear;
+  document.getElementById("heroEmployeeName").textContent = p.empName;
+  document.getElementById("heroEmployeeRole").textContent = p.empRole;
+  document.getElementById("heroSchoolName").textContent = h.schoolName;
+
+  // Logo sync
+  const topMini = document.getElementById("topMiniLogo");
+  const heroLogo = document.getElementById("heroLogoBox");
+  const prevFrame = document.getElementById("logoPreviewFrame");
+  const resetLogoBtn = document.getElementById("btnResetLogo");
+
+  if (h.logoData) {
+    topMini.innerHTML = `<img src="${h.logoData}" alt="شعار" />`;
+    heroLogo.innerHTML = `<img src="${h.logoData}" alt="شعار" />`;
+    prevFrame.innerHTML = `<img src="${h.logoData}" alt="معاينة الشعار" />`;
+    resetLogoBtn.hidden = false;
+  } else {
+    resetLogoBtn.hidden = true;
+  }
+
+  // Stamp sync
+  const stampHtml = buildStampSvg(appData.stamp);
+  document.getElementById("stampCanvasRender").innerHTML = stampHtml;
+  document.getElementById("evalStampHolder").innerHTML = stampHtml;
+  document.getElementById("btnResetStamp").hidden = !appData.stamp.customImage;
+
+  // Stats & badges
+  const totalHours = (s.training || []).reduce((acc, item) => acc + (Number(item.hours) || 0), 0);
+  document.getElementById("statEvidence").textContent = s.evidence.length;
+  document.getElementById("statHours").textContent = totalHours;
+  document.getElementById("statInitiatives").textContent = s.initiatives.length;
+  document.getElementById("statThanks").textContent = s.thanks.length;
+
+  Object.keys(SECTION_META).forEach((key) => {
+    const badge = document.getElementById(`badge-${key}`);
+    if (badge) badge.textContent = (s[key] || []).length;
   });
 
-  select.value = categories.includes(current) ? current : "all";
-  state.selectedCategory = select.value;
+  // Self eval sync
+  document.getElementById("evalEmpName").textContent = p.empName;
+  document.getElementById("evalEmpRole").textContent = p.empRole;
+  document.getElementById("evalPrincipalTitle").textContent = h.principalTitle;
+  document.getElementById("evalPrincipalName").textContent = h.principalName;
+  document.getElementById("evalSchoolName").textContent = h.schoolName;
+
+  document.getElementById("evalSummaryGrid").innerHTML = `
+    <div class="eval-box"><strong>${s.evidence.length}</strong><span>شواهد موثقة</span></div>
+    <div class="eval-box"><strong>${totalHours}</strong><span>ساعة تدريبية</span></div>
+    <div class="eval-box"><strong>${s.committees.length + s.tasks.length}</strong><span>تكليفات ومهام</span></div>
+    <div class="eval-box"><strong>${s.initiatives.length + s.thanks.length}</strong><span>مبادرات وشكر</span></div>
+  `;
+
+  if (SECTION_META[activeTab]) {
+    renderDynamicSection(activeTab);
+  }
 }
 
-function getFilteredEvidence() {
-  const q = state.searchQuery.trim().toLowerCase();
-  return state.evidence.filter((item) => {
-    const matchCategory = state.selectedCategory === "all" || item.category === state.selectedCategory;
-    const hay = `${item.title} ${item.category} ${item.date} ${item.summary}`.toLowerCase();
-    const matchSearch = !q || hay.includes(q);
-    return matchCategory && matchSearch;
+function hydrateInputs() {
+  const h = appData.header;
+  const p = appData.profile;
+  const st = appData.stamp;
+
+  document.getElementById("inpCountry").value = h.country;
+  document.getElementById("inpMinistry").value = h.ministry;
+  document.getElementById("inpPortfolioTitle").value = h.portfolioTitle;
+  document.getElementById("inpSchoolName").value = h.schoolName;
+  document.getElementById("inpPrincipalTitle").value = h.principalTitle;
+  document.getElementById("inpPrincipalName").value = h.principalName;
+  document.getElementById("inpEduDirectorate").value = h.eduDirectorate;
+  document.getElementById("inpEduOffice").value = h.eduOffice;
+  document.getElementById("inpAcademicYear").value = h.academicYear;
+
+  document.getElementById("inpStampText").value = st.text;
+  document.getElementById("inpStampSub").value = st.sub;
+  document.getElementById("inpStampYear").value = st.year;
+
+  document.querySelectorAll(".ink-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.ink === st.color);
   });
+
+  document.getElementById("inpEmpName").value = p.empName;
+  document.getElementById("inpEmpRole").value = p.empRole;
+  document.getElementById("inpEmpRank").value = p.empRank;
+  document.getElementById("inpEmpId").value = p.empId;
+  document.getElementById("inpEmpQualification").value = p.empQualification;
+  document.getElementById("inpEmpPhone").value = p.empPhone;
+  document.getElementById("inpEmpVision").value = p.empVision;
+  document.getElementById("inpSelfReflection").value = p.selfReflection;
 }
 
-function renderStats() {
-  const total = state.evidence.length;
-  const uniqueCats = new Set(state.evidence.map((i) => i.category).filter(Boolean)).size;
-  const withImg = state.evidence.filter((i) => Boolean(i.image)).length;
-  const readiness = total > 0 ? "100%" : "0%";
+function switchTab(tabKey) {
+  activeTab = tabKey;
+  document.querySelectorAll(".nav-item").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.tab === tabKey);
+  });
 
-  document.getElementById("statTotalCount").textContent = total;
-  document.getElementById("statCategoriesCount").textContent = uniqueCats;
-  document.getElementById("statWithImageCount").textContent = withImg;
-  document.getElementById("statCompletionRate").textContent = readiness;
+  document.getElementById("tab-header").classList.toggle("active", tabKey === "header");
+  document.getElementById("tab-profile").classList.toggle("active", tabKey === "profile");
+  document.getElementById("tab-selfeval").classList.toggle("active", tabKey === "selfeval");
+
+  const isDynamic = Boolean(SECTION_META[tabKey]);
+  document.getElementById("tab-dynamic").classList.toggle("active", isDynamic);
+  if (isDynamic) {
+    renderDynamicSection(tabKey);
+  }
 }
 
-function renderEvidence() {
-  renderStats();
-  renderCategoryFilter();
+function renderDynamicSection(key) {
+  const meta = SECTION_META[key];
+  const list = appData.sections[key] || [];
+  document.getElementById("dynIcon").textContent = meta.icon;
+  document.getElementById("dynTitle").textContent = meta.title;
+  document.getElementById("dynSubtitle").textContent = meta.subtitle;
 
-  const grid = document.getElementById("evidenceGrid");
-  const filtered = getFilteredEvidence();
-  document.getElementById("visibleCountBadge").textContent = `${filtered.length} شاهد`;
-
-  if (filtered.length === 0) {
-    grid.innerHTML = `
-      <div class="empty-state">
-        <p>لا توجد شواهد مطابقة للبحث أو التصفية الحالية.</p>
-        <button type="button" class="btn btn-primary" onclick="openEvidenceModal()">+ إضافة شاهد جديد</button>
-      </div>
-    `;
+  const container = document.getElementById("dynamicItemsList");
+  if (list.length === 0) {
+    container.innerHTML = `<p style="color:#64748b; text-align:center; padding:24px;">لا توجد عناصر مسجلة في هذا القسم بعد. انقر على "+ إضافة عنصر جديد".</p>`;
     return;
   }
 
-  grid.innerHTML = filtered
-    .map((item) => {
-      const mediaHtml = item.image
-        ? `<img src="${item.image}" alt="${escapeHtml(item.title)}" />`
-        : `<span class="evidence-placeholder">شاهد موثق بدون صورة مرفقة</span>`;
-
-      return `
-        <article class="evidence-card">
-          <div class="evidence-media" onclick="openViewModal('${item.id}')" title="انقر لمعاينة الشاهد">
-            ${mediaHtml}
-          </div>
-          <div class="evidence-body">
-            <div class="evidence-tags">
-              <span class="cat-tag">${escapeHtml(item.category)}</span>
-              <span class="date-tag">${escapeHtml(item.date || "غير محدد")}</span>
-            </div>
-            <h4 class="evidence-title">${escapeHtml(item.title)}</h4>
-            <p class="evidence-summary">${escapeHtml(item.summary)}</p>
-            <div class="evidence-actions no-print">
-              <button type="button" class="card-btn" onclick="openViewModal('${item.id}')">معاينة</button>
-              <button type="button" class="card-btn" onclick="openEvidenceModal('${item.id}')">تعديل</button>
-              <button type="button" class="card-btn delete" onclick="deleteEvidence('${item.id}')">حذف</button>
-            </div>
-          </div>
-        </article>
-      `;
-    })
-    .join("");
-}
-
-function openModal(id) {
-  document.getElementById(id).hidden = false;
-}
-
-function closeModal(id) {
-  document.getElementById(id).hidden = true;
-}
-
-function openEvidenceModal(editId = null) {
-  const form = document.getElementById("evidenceForm");
-  form.reset();
-  state.tempImageData = "";
-  document.getElementById("evImagePreviewBox").hidden = true;
-  document.getElementById("evImagePreview").src = "";
-
-  if (editId) {
-    const item = state.evidence.find((e) => e.id === editId);
-    if (!item) return;
-    document.getElementById("evidenceModalTitle").textContent = "تعديل الشاهد";
-    document.getElementById("evidenceId").value = item.id;
-    document.getElementById("evTitle").value = item.title;
-    document.getElementById("evCategory").value = item.category;
-    document.getElementById("evDate").value = item.date || "";
-    document.getElementById("evSummary").value = item.summary;
-    if (item.image) {
-      state.tempImageData = item.image;
-      document.getElementById("evImagePreview").src = item.image;
-      document.getElementById("evImagePreviewBox").hidden = false;
-    }
-  } else {
-    document.getElementById("evidenceModalTitle").textContent = "إضافة شاهد جديد";
-    document.getElementById("evidenceId").value = "";
-  }
-
-  openModal("evidenceModal");
-}
-
-function openViewModal(id) {
-  const item = state.evidence.find((e) => e.id === id);
-  if (!item) return;
-
-  document.getElementById("viewModalTitle").textContent = item.title;
-  const imgBlock = item.image ? `<img src="${item.image}" alt="${escapeHtml(item.title)}" />` : "";
-
-  document.getElementById("viewModalBody").innerHTML = `
-    <div class="evidence-tags">
-      <span class="cat-tag">${escapeHtml(item.category)}</span>
-      <span class="date-tag">${escapeHtml(item.date || "غير محدد")}</span>
-    </div>
-    ${imgBlock}
-    <p style="margin:0; white-space:pre-line;">${escapeHtml(item.summary)}</p>
-  `;
-  openModal("viewModal");
-}
-
-function deleteEvidence(id) {
-  if (!confirm("هل أنت متأكد من حذف هذا الشاهد؟")) return;
-  state.evidence = state.evidence.filter((e) => e.id !== id);
-  saveEvidence();
-  renderEvidence();
-}
-
-function openProfileModal() {
-  const p = state.profile;
-  document.getElementById("profName").value = p.name;
-  document.getElementById("profRole").value = p.role;
-  document.getElementById("profSchool").value = p.school;
-  document.getElementById("profYear").value = p.academicYear;
-  document.getElementById("profHeaderTitle").value = p.headerTitle;
-  document.getElementById("profHeaderSub").value = p.headerSubtitle;
-  document.getElementById("profTrack").value = p.track;
-  document.getElementById("profContact").value = p.contact;
-  document.getElementById("profBio").value = p.bio;
-  openModal("profileModal");
-}
-
-function exportToWord() {
-  const p = state.profile;
-  const rowsHtml = state.evidence
+  container.innerHTML = list
     .map(
-      (item, idx) => `
-      <div style="border:1px solid #cbd5e1; border-radius:8px; padding:12px; margin-bottom:14px;">
-        <h3 style="margin:0 0 6px; color:#0f5132;">${idx + 1}. ${escapeHtml(item.title)}</h3>
-        <p style="margin:0 0 8px; font-size:13px; color:#475569;">
-          <strong>المحور:</strong> ${escapeHtml(item.category)} | <strong>التاريخ:</strong> ${escapeHtml(item.date || "—")}
-        </p>
-        <p style="margin:0 0 10px; font-size:14px;">${escapeHtml(item.summary)}</p>
-        ${item.image ? `<img src="${item.image}" style="max-width:420px; height:auto; border:1px solid #e2e8f0;" />` : ""}
+      (item) => `
+      <div class="item-row-card">
+        ${item.image ? `<img class="item-thumb" src="${item.image}" alt="${esc(item.title)}" />` : ""}
+        <div class="item-row-main">
+          <div class="item-row-top">
+            <h4 class="item-row-title">${esc(item.title)}</h4>
+            ${item.meta ? `<span class="item-pill">${esc(item.meta)}</span>` : ""}
+            ${item.hours ? `<span class="item-pill">${esc(item.hours)} ساعة</span>` : ""}
+            <span class="item-date">${esc(item.date || "")}</span>
+          </div>
+          <p class="item-row-desc">${esc(item.desc)}</p>
+        </div>
+        <div class="item-row-actions">
+          <button type="button" class="tbtn" onclick="openEditItem('${key}', '${item.id}')">تعديل</button>
+          <button type="button" class="tbtn tbtn-danger-outline" onclick="deleteSectionItem('${key}', '${item.id}')">حذف</button>
+        </div>
       </div>
     `
     )
     .join("");
+}
 
-  const docHtml = `
-    <html xmlns:o="urn:schemas-microsoft-com:office:office"
-          xmlns:w="urn:schemas-microsoft-com:office:word"
-          xmlns="http://www.w3.org/TR/REC-html40">
-    <head>
-      <meta charset="utf-8" />
-      <title>${escapeHtml(p.headerTitle)}</title>
-    </head>
-    <body dir="rtl" style="font-family: 'Cairo', 'Tajawal', sans-serif; color:#0f172a;">
-      <div style="border-bottom:2px solid #0f5132; padding-bottom:10px; margin-bottom:16px;">
-        <h1 style="margin:0; color:#0f5132;">${escapeHtml(p.headerTitle)}</h1>
-        <p style="margin:4px 0 0; color:#475569;">${escapeHtml(p.headerSubtitle)}</p>
+function openAddItem() {
+  if (!SECTION_META[activeTab]) return;
+  document.getElementById("itemModalForm").reset();
+  document.getElementById("editItemId").value = "";
+  document.getElementById("itemModalHeading").textContent = `إضافة إلى: ${SECTION_META[activeTab].title}`;
+  document.getElementById("hoursFieldWrap").hidden = activeTab !== "training";
+  modalTempImage = "";
+  document.getElementById("mItemImgPreviewBox").hidden = true;
+  document.getElementById("itemModal").hidden = false;
+}
+
+function openEditItem(sectionKey, id) {
+  const item = (appData.sections[sectionKey] || []).find((i) => i.id === id);
+  if (!item) return;
+  activeTab = sectionKey;
+  document.getElementById("editItemId").value = item.id;
+  document.getElementById("itemModalHeading").textContent = `تعديل: ${item.title}`;
+  document.getElementById("mItemTitle").value = item.title;
+  document.getElementById("mItemMeta").value = item.meta || "";
+  document.getElementById("mItemDate").value = item.date || "";
+  document.getElementById("mItemDesc").value = item.desc;
+  document.getElementById("hoursFieldWrap").hidden = sectionKey !== "training";
+  if (sectionKey === "training") {
+    document.getElementById("mItemHours").value = item.hours || 0;
+  }
+  modalTempImage = item.image || "";
+  if (modalTempImage) {
+    document.getElementById("mItemImgPreview").src = modalTempImage;
+    document.getElementById("mItemImgPreviewBox").hidden = false;
+  } else {
+    document.getElementById("mItemImgPreviewBox").hidden = true;
+  }
+  document.getElementById("itemModal").hidden = false;
+}
+
+function deleteSectionItem(sectionKey, id) {
+  if (!confirm("هل تريد حذف هذا السجل؟")) return;
+  appData.sections[sectionKey] = (appData.sections[sectionKey] || []).filter((i) => i.id !== id);
+  saveData();
+}
+
+function buildOfficialHeaderHtml() {
+  const h = appData.header;
+  const logoHtml = h.logoData
+    ? `<img src="${h.logoData}" style="width:64px; height:64px; object-fit:contain;" />`
+    : `<div style="font-weight:900; color:#144536; font-size:1.1rem;">${esc(h.portfolioTitle)}</div>`;
+
+  return `
+    <div class="a4-official-header">
+      <div class="right-col">
+        <div>${esc(h.country)}</div>
+        <div>${esc(h.ministry)}</div>
+        <div>${esc(h.eduDirectorate)}</div>
+        <div>${esc(h.eduOffice)} — ${esc(h.schoolName)}</div>
       </div>
-      <table style="width:100%; border-collapse:collapse; margin-bottom:18px; font-size:14px;">
+      <div class="center-col">${logoHtml}</div>
+      <div class="left-col">
+        <div>العام الدراسي: ${esc(h.academicYear)}</div>
+        <div>الموظف: ${esc(appData.profile.empName)}</div>
+        <div>المسمى: ${esc(appData.profile.empRole)}</div>
+      </div>
+    </div>
+  `;
+}
+
+function renderBookletView() {
+  const h = appData.header;
+  const p = appData.profile;
+  const s = appData.sections;
+
+  const sectionsHtml = Object.keys(SECTION_META)
+    .map((key) => {
+      const meta = SECTION_META[key];
+      const rows = (s[key] || [])
+        .map(
+          (item, idx) => `
+          <tr>
+            <td style="width:36px; text-align:center;">${idx + 1}</td>
+            <td><strong>${esc(item.title)}</strong><div style="font-size:0.78rem; color:#475569;">${esc(item.meta || "")}</div></td>
+            <td style="width:110px;">${esc(item.date || "—")}</td>
+            <td>${esc(item.desc)}${item.image ? `<div style="margin-top:6px;"><img src="${item.image}" style="max-width:200px; max-height:130px; border:1px solid #cbd5e1; border-radius:6px;" /></div>` : ""}</td>
+          </tr>
+        `
+        )
+        .join("");
+
+      return `
+        <div class="a4-section-title">${meta.icon} ${meta.title} (${(s[key] || []).length})</div>
+        <table class="a4-table">
+          <thead>
+            <tr>
+              <th>م</th>
+              <th>العنوان / البيان</th>
+              <th>التاريخ</th>
+              <th>الوصف والشواهد</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows || '<tr><td colspan="4" style="text-align:center;">لا توجد بيانات مدخلة</td></tr>'}
+          </tbody>
+        </table>
+      `;
+    })
+    .join("");
+
+  document.getElementById("bookletPages").innerHTML = `
+    <div class="a4-page">
+      ${buildOfficialHeaderHtml()}
+      <div style="text-align:center; padding:26px 16px; border:2px solid #144536; border-radius:14px; margin-bottom:20px; background:#f8fafc;">
+        <div style="color:#144536; font-weight:800; font-size:0.95rem;">${esc(h.eduDirectorate)} — ${esc(h.eduOffice)}</div>
+        <h1 style="margin:8px 0; color:#0f172a; font-size:1.65rem;">${esc(h.portfolioTitle)}</h1>
+        <div style="font-size:1.1rem; font-weight:800; color:#144536;">إعداد: ${esc(p.empName)} (${esc(p.empRole)})</div>
+        <div style="margin-top:6px; color:#475569; font-weight:700;">${esc(h.schoolName)} | العام الدراسي ${esc(h.academicYear)}</div>
+      </div>
+
+      <div class="a4-section-title">👤 البيانات الشخصية والمهنية</div>
+      <table class="a4-table">
         <tr>
-          <td style="padding:6px; border:1px solid #cbd5e1;"><strong>الاسم:</strong> ${escapeHtml(p.name)}</td>
-          <td style="padding:6px; border:1px solid #cbd5e1;"><strong>المسمى:</strong> ${escapeHtml(p.role)}</td>
+          <th>الاسم الكامل</th><td>${esc(p.empName)}</td>
+          <th>المسمى الوظيفي</th><td>${esc(p.empRole)}</td>
         </tr>
         <tr>
-          <td style="padding:6px; border:1px solid #cbd5e1;"><strong>الجهة:</strong> ${escapeHtml(p.school)}</td>
-          <td style="padding:6px; border:1px solid #cbd5e1;"><strong>العام الدراسي:</strong> ${escapeHtml(p.academicYear)}</td>
+          <th>الفئة الوظيفية</th><td>${esc(p.empRank)}</td>
+          <th>المؤهل العلمي</th><td>${esc(p.empQualification)}</td>
+        </tr>
+        <tr>
+          <th>المدرسة</th><td>${esc(h.schoolName)}</td>
+          <th>القيادة المشرفة</th><td>${esc(h.principalTitle)}: ${esc(h.principalName)}</td>
+        </tr>
+        <tr>
+          <th>الرؤية المهنية</th><td colspan="3">${esc(p.empVision)}</td>
         </tr>
       </table>
-      <p style="margin-bottom:18px;">${escapeHtml(p.bio)}</p>
-      <h2 style="color:#0f5132; border-bottom:1px solid #e2e8f0; padding-bottom:6px;">الشواهد والإنجازات (${state.evidence.length})</h2>
-      ${rowsHtml}
-    </body>
+
+      ${sectionsHtml}
+
+      <div class="a4-section-title">✅ الاعتماد والختم الرسمي</div>
+      <p style="font-size:0.86rem;">${esc(p.selfReflection)}</p>
+      <div class="approval-preview" style="background:#fff;">
+        <div class="approval-col">
+          <strong>الموظف الإداري</strong>
+          <div>${esc(p.empName)}</div>
+          <div class="muted">${esc(p.empRole)}</div>
+        </div>
+        <div class="approval-col center">${buildStampSvg(appData.stamp)}</div>
+        <div class="approval-col">
+          <strong>${esc(h.principalTitle)}</strong>
+          <div>${esc(h.principalName)}</div>
+          <div class="muted">${esc(h.schoolName)}</div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function exportWordDoc() {
+  renderBookletView();
+  const content = document.getElementById("bookletPages").innerHTML;
+  const html = `
+    <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+    <head><meta charset="utf-8"><title>${esc(appData.header.portfolioTitle)}</title></head>
+    <body dir="rtl" style="font-family: 'Cairo', 'Tajawal', sans-serif;">${content}</body>
     </html>
   `;
-
-  const blob = new Blob(["\ufeff", docHtml], { type: "application/msword;charset=utf-8" });
+  const blob = new Blob(["\ufeff", html], { type: "application/msword;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `ملف_الإنجاز_${(p.name || "الموظف").replaceAll(" ", "_")}.doc`;
+  a.download = `ملف_إنجاز_${appData.profile.empName.replaceAll(" ", "_")}.doc`;
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -348,113 +455,224 @@ function exportToWord() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  renderProfile();
-  renderEvidence();
+  hydrateInputs();
+  syncAllUI();
 
-  document.getElementById("btnAddEvidence").addEventListener("click", () => openEvidenceModal());
-  document.getElementById("btnEditProfile").addEventListener("click", openProfileModal);
-  document.getElementById("btnExportWord").addEventListener("click", exportToWord);
-  document.getElementById("btnPrintPage").addEventListener("click", () => window.print());
-
-  document.getElementById("btnResetDemo").addEventListener("click", () => {
-    if (!confirm("هل تريد استعادة الشواهد الافتراضية وحذف التعديلات الحالية للشواهد؟")) return;
-    state.evidence = structuredClone(DEFAULT_EVIDENCE);
-    saveEvidence();
-    renderEvidence();
+  // ربط حقول الترويسة
+  const headerBindings = [
+    ["inpCountry", "country"],
+    ["inpMinistry", "ministry"],
+    ["inpPortfolioTitle", "portfolioTitle"],
+    ["inpSchoolName", "schoolName"],
+    ["inpPrincipalTitle", "principalTitle"],
+    ["inpPrincipalName", "principalName"],
+    ["inpEduDirectorate", "eduDirectorate"],
+    ["inpEduOffice", "eduOffice"],
+    ["inpAcademicYear", "academicYear"]
+  ];
+  headerBindings.forEach(([id, key]) => {
+    document.getElementById(id).addEventListener("input", (e) => {
+      appData.header[key] = e.target.value;
+      saveData();
+    });
   });
 
-  document.getElementById("searchInput").addEventListener("input", (e) => {
-    state.searchQuery = e.target.value;
-    renderEvidence();
+  // ربط حقول الملف الشخصي
+  const profileBindings = [
+    ["inpEmpName", "empName"],
+    ["inpEmpRole", "empRole"],
+    ["inpEmpRank", "empRank"],
+    ["inpEmpId", "empId"],
+    ["inpEmpQualification", "empQualification"],
+    ["inpEmpPhone", "empPhone"],
+    ["inpEmpVision", "empVision"],
+    ["inpSelfReflection", "selfReflection"]
+  ];
+  profileBindings.forEach(([id, key]) => {
+    document.getElementById(id).addEventListener("input", (e) => {
+      appData.profile[key] = e.target.value;
+      saveData();
+    });
   });
 
-  document.getElementById("categoryFilter").addEventListener("change", (e) => {
-    state.selectedCategory = e.target.value;
-    renderEvidence();
+  // ربط الختم
+  [["inpStampText", "text"], ["inpStampSub", "sub"], ["inpStampYear", "year"]].forEach(([id, key]) => {
+    document.getElementById(id).addEventListener("input", (e) => {
+      appData.stamp[key] = e.target.value;
+      saveData();
+    });
   });
 
-  document.getElementById("evImageInput").addEventListener("change", (e) => {
+  document.querySelectorAll(".ink-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      appData.stamp.color = btn.dataset.ink;
+      document.querySelectorAll(".ink-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      saveData();
+    });
+  });
+
+  // رفع الشعار
+  document.getElementById("logoFileInput").addEventListener("change", (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
-      state.tempImageData = String(reader.result || "");
-      document.getElementById("evImagePreview").src = state.tempImageData;
-      document.getElementById("evImagePreviewBox").hidden = false;
+      appData.header.logoData = String(reader.result || "");
+      saveData();
     };
     reader.readAsDataURL(file);
   });
 
-  document.getElementById("btnRemoveEvImage").addEventListener("click", () => {
-    state.tempImageData = "";
-    document.getElementById("evImageInput").value = "";
-    document.getElementById("evImagePreview").src = "";
-    document.getElementById("evImagePreviewBox").hidden = true;
+  document.getElementById("btnResetLogo").addEventListener("click", () => {
+    appData.header.logoData = "";
+    saveData();
+    location.reload();
   });
 
-  document.getElementById("evidenceForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const idVal = document.getElementById("evidenceId").value;
-    const title = document.getElementById("evTitle").value.trim();
-    const category = document.getElementById("evCategory").value.trim();
-    const date = document.getElementById("evDate").value.trim();
-    const summary = document.getElementById("evSummary").value.trim();
+  // رفع صورة الختم
+  document.getElementById("stampFileInput").addEventListener("change", (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      appData.stamp.customImage = String(reader.result || "");
+      saveData();
+    };
+    reader.readAsDataURL(file);
+  });
 
-    if (!title || !category || !summary) return;
+  document.getElementById("btnResetStamp").addEventListener("click", () => {
+    appData.stamp.customImage = "";
+    saveData();
+  });
 
-    if (idVal) {
-      const idx = state.evidence.findIndex((item) => item.id === idVal);
-      if (idx !== -1) {
-        state.evidence[idx] = {
-          ...state.evidence[idx],
-          title,
-          category,
-          date,
-          summary,
-          image: state.tempImageData
-        };
+  // القائمة الجانبية
+  document.querySelectorAll(".nav-item").forEach((btn) => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+  });
+
+  // أزرار الشريط العلوي
+  document.getElementById("btnBookletPreview").addEventListener("click", () => {
+    renderBookletView();
+    document.getElementById("dashboardShell").hidden = true;
+    document.getElementById("bookletWrapper").hidden = false;
+    document.getElementById("btnBookletPreview").classList.add("active");
+    document.getElementById("btnDashboardMode").classList.remove("active");
+  });
+
+  const backToDash = () => {
+    document.getElementById("bookletWrapper").hidden = true;
+    document.getElementById("dashboardShell").hidden = false;
+    document.getElementById("btnDashboardMode").classList.add("active");
+    document.getElementById("btnBookletPreview").classList.remove("active");
+  };
+
+  document.getElementById("btnDashboardMode").addEventListener("click", backToDash);
+  document.getElementById("btnBackToDashboard").addEventListener("click", backToDash);
+
+  document.getElementById("btnPrintPdf").addEventListener("click", () => {
+    renderBookletView();
+    window.print();
+  });
+
+  document.getElementById("btnExportWord").addEventListener("click", exportWordDoc);
+
+  // تصدير واستيراد JSON
+  document.getElementById("btnExportJson").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(appData, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "milaf-injaz-backup.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  });
+
+  document.getElementById("btnImportJson").addEventListener("click", () => {
+    document.getElementById("importJsonInput").click();
+  });
+
+  document.getElementById("importJsonInput").addEventListener("change", (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || "{}"));
+        appData = { ...getInitialData(), ...parsed };
+        saveData();
+        hydrateInputs();
+        alert("تم استيراد النسخة الاحتياطية بنجاح.");
+      } catch {
+        alert("تعذر قراءة ملف JSON.");
       }
+    };
+    reader.readAsText(file);
+  });
+
+  // تفريغ أو استعادة النموذج الإرشادي
+  document.getElementById("btnResetAll").addEventListener("click", () => {
+    if (!confirm("هل تريد تفريغ جميع السجلات والشواهد للبدء من الصفر؟")) return;
+    Object.keys(appData.sections).forEach((k) => (appData.sections[k] = []));
+    saveData();
+  });
+
+  const loadDemoHandler = () => {
+    if (!confirm("هل تريد تحميل البيانات الإرشادية الكاملة لملف إنجاز أ. تركي محمد بالحارث؟")) return;
+    appData = getInitialData();
+    saveData();
+    hydrateInputs();
+  };
+  document.getElementById("btnLoadDemo").addEventListener("click", loadDemoHandler);
+  document.getElementById("btnLoadDemo2").addEventListener("click", loadDemoHandler);
+
+  // نافذة إضافة / تعديل عنصر
+  document.getElementById("btnAddSectionItem").addEventListener("click", openAddItem);
+  document.getElementById("btnCloseItemModal").addEventListener("click", () => (document.getElementById("itemModal").hidden = true));
+  document.getElementById("btnCancelItemModal").addEventListener("click", () => (document.getElementById("itemModal").hidden = true));
+
+  document.getElementById("mItemImage").addEventListener("change", (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      modalTempImage = String(reader.result || "");
+      document.getElementById("mItemImgPreview").src = modalTempImage;
+      document.getElementById("mItemImgPreviewBox").hidden = false;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  document.getElementById("btnClearItemImg").addEventListener("click", () => {
+    modalTempImage = "";
+    document.getElementById("mItemImage").value = "";
+    document.getElementById("mItemImgPreviewBox").hidden = true;
+  });
+
+  document.getElementById("itemModalForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!SECTION_META[activeTab]) return;
+    const editId = document.getElementById("editItemId").value;
+    const entry = {
+      id: editId || `item-${Date.now()}`,
+      title: document.getElementById("mItemTitle").value.trim(),
+      meta: document.getElementById("mItemMeta").value.trim(),
+      date: document.getElementById("mItemDate").value.trim(),
+      desc: document.getElementById("mItemDesc").value.trim(),
+      hours: activeTab === "training" ? Number(document.getElementById("mItemHours").value) || 0 : undefined,
+      image: modalTempImage
+    };
+
+    if (editId) {
+      const idx = appData.sections[activeTab].findIndex((i) => i.id === editId);
+      if (idx !== -1) appData.sections[activeTab][idx] = entry;
     } else {
-      state.evidence.unshift({
-        id: `ev-${Date.now()}`,
-        title,
-        category,
-        date,
-        summary,
-        image: state.tempImageData
-      });
+      appData.sections[activeTab].unshift(entry);
     }
 
-    saveEvidence();
-    renderEvidence();
-    closeModal("evidenceModal");
-  });
-
-  document.getElementById("profileForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    state.profile = {
-      name: document.getElementById("profName").value.trim(),
-      role: document.getElementById("profRole").value.trim(),
-      school: document.getElementById("profSchool").value.trim(),
-      academicYear: document.getElementById("profYear").value.trim(),
-      headerTitle: document.getElementById("profHeaderTitle").value.trim(),
-      headerSubtitle: document.getElementById("profHeaderSub").value.trim(),
-      track: document.getElementById("profTrack").value.trim(),
-      contact: document.getElementById("profContact").value.trim(),
-      bio: document.getElementById("profBio").value.trim()
-    };
-    saveProfile();
-    renderProfile();
-    closeModal("profileModal");
-  });
-
-  document.querySelectorAll("[data-close-modal]").forEach((btn) => {
-    btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
-  });
-
-  document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
-    backdrop.addEventListener("click", (e) => {
-      if (e.target === backdrop) backdrop.hidden = true;
-    });
+    saveData();
+    document.getElementById("itemModal").hidden = true;
   });
 });
