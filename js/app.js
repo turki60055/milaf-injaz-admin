@@ -1,4 +1,4 @@
-const STORAGE_KEY = "milaf_injaz_admin_turki_v2";
+const STORAGE_KEY = "milaf_injaz_admin_turki_v3";
 
 const SECTION_META = {
   committees: { title: "التكليفات واللجان المدرسية", icon: "📋", subtitle: "اللجان والتكليفات الرسمية المعتمدة داخل المدرسة" },
@@ -116,7 +116,7 @@ function buildStampSvg(stamp) {
   }
   const c = stamp.color || "#1e3a8a";
   return `
-    <svg viewBox="0 0 150 150" width="122" height="122" xmlns="http://www.w3.org/2000/svg">
+    <svg viewBox="0 0 150 150" width="120" height="120" xmlns="http://www.w3.org/2000/svg">
       <circle cx="75" cy="75" r="68" fill="none" stroke="${c}" stroke-width="3"/>
       <circle cx="75" cy="75" r="61" fill="none" stroke="${c}" stroke-width="1.2" stroke-dasharray="4 2"/>
       <circle cx="75" cy="75" r="42" fill="none" stroke="${c}" stroke-width="1.5"/>
@@ -140,7 +140,6 @@ function syncAllUI() {
   document.getElementById("heroEmployeeRole").textContent = p.empRole;
   document.getElementById("heroSchoolName").textContent = h.schoolName;
 
-  // Logo sync
   const topMini = document.getElementById("topMiniLogo");
   const heroLogo = document.getElementById("heroLogoBox");
   const prevFrame = document.getElementById("logoPreviewFrame");
@@ -155,13 +154,11 @@ function syncAllUI() {
     resetLogoBtn.hidden = true;
   }
 
-  // Stamp sync
   const stampHtml = buildStampSvg(appData.stamp);
   document.getElementById("stampCanvasRender").innerHTML = stampHtml;
   document.getElementById("evalStampHolder").innerHTML = stampHtml;
   document.getElementById("btnResetStamp").hidden = !appData.stamp.customImage;
 
-  // Stats & badges
   const totalHours = (s.training || []).reduce((acc, item) => acc + (Number(item.hours) || 0), 0);
   document.getElementById("statEvidence").textContent = s.evidence.length;
   document.getElementById("statHours").textContent = totalHours;
@@ -173,7 +170,6 @@ function syncAllUI() {
     if (badge) badge.textContent = (s[key] || []).length;
   });
 
-  // Self eval sync
   document.getElementById("evalEmpName").textContent = p.empName;
   document.getElementById("evalEmpRole").textContent = p.empRole;
   document.getElementById("evalPrincipalTitle").textContent = h.principalTitle;
@@ -458,7 +454,6 @@ document.addEventListener("DOMContentLoaded", () => {
   hydrateInputs();
   syncAllUI();
 
-  // ربط حقول الترويسة
   const headerBindings = [
     ["inpCountry", "country"],
     ["inpMinistry", "ministry"],
@@ -477,7 +472,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // ربط حقول الملف الشخصي
   const profileBindings = [
     ["inpEmpName", "empName"],
     ["inpEmpRole", "empRole"],
@@ -495,7 +489,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // ربط الختم
   [["inpStampText", "text"], ["inpStampSub", "sub"], ["inpStampYear", "year"]].forEach(([id, key]) => {
     document.getElementById(id).addEventListener("input", (e) => {
       appData.stamp[key] = e.target.value;
@@ -511,7 +504,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // رفع الشعار
   document.getElementById("logoFileInput").addEventListener("change", (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -529,7 +521,6 @@ document.addEventListener("DOMContentLoaded", () => {
     location.reload();
   });
 
-  // رفع صورة الختم
   document.getElementById("stampFileInput").addEventListener("change", (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -546,12 +537,10 @@ document.addEventListener("DOMContentLoaded", () => {
     saveData();
   });
 
-  // القائمة الجانبية
   document.querySelectorAll(".nav-item").forEach((btn) => {
     btn.addEventListener("click", () => switchTab(btn.dataset.tab));
   });
 
-  // أزرار الشريط العلوي
   document.getElementById("btnBookletPreview").addEventListener("click", () => {
     renderBookletView();
     document.getElementById("dashboardShell").hidden = true;
@@ -577,7 +566,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("btnExportWord").addEventListener("click", exportWordDoc);
 
-  // تصدير واستيراد JSON
   document.getElementById("btnExportJson").addEventListener("click", () => {
     const blob = new Blob([JSON.stringify(appData, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
@@ -612,7 +600,6 @@ document.addEventListener("DOMContentLoaded", () => {
     reader.readAsText(file);
   });
 
-  // تفريغ أو استعادة النموذج الإرشادي
   document.getElementById("btnResetAll").addEventListener("click", () => {
     if (!confirm("هل تريد تفريغ جميع السجلات والشواهد للبدء من الصفر؟")) return;
     Object.keys(appData.sections).forEach((k) => (appData.sections[k] = []));
@@ -628,7 +615,6 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("btnLoadDemo").addEventListener("click", loadDemoHandler);
   document.getElementById("btnLoadDemo2").addEventListener("click", loadDemoHandler);
 
-  // نافذة إضافة / تعديل عنصر
   document.getElementById("btnAddSectionItem").addEventListener("click", openAddItem);
   document.getElementById("btnCloseItemModal").addEventListener("click", () => (document.getElementById("itemModal").hidden = true));
   document.getElementById("btnCancelItemModal").addEventListener("click", () => (document.getElementById("itemModal").hidden = true));
